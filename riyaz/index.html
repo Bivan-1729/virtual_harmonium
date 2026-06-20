@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtual Harmonium</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Virtual Harmonium</h1>
+
+        <div class="controls">
+            <div class="control-group">
+                <label>Base Scale (C to B):</label>
+                <select id="base-scale">
+                    <option value="C">C</option>
+                    <option value="C#">C# / Db</option>
+                    <option value="D">D</option>
+                    <option value="D#">D# / Eb</option>
+                    <option value="E">E</option>
+                    <option value="F">F</option>
+                    <option value="F#">F# / Gb</option>
+                    <option value="G">G</option>
+                    <option value="G#">G# / Ab</option>
+                    <option value="A">A</option>
+                    <option value="A#">A# / Bb</option>
+                    <option value="B">B</option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <label>Select Thaat:</label>
+                <select id="thaat-select">
+                    <option value="none">None (Chromatically Unlocked)</option>
+                    <option value="bilaval">Bilaval (All Suddha)</option>
+                    <option value="kalyan">Kalyan (Teevra Ma)</option>
+                    <option value="bhairav">Bhairav (Komal Re, Dha)</option>
+                    <option value="ashavari">Ashavari (Komal Ga, Dha, Ni)</option>
+                    <option value="kafi">Kafi (Komal Ga, Ni)</option>
+                </select>
+            </div>
+            <div class="control-group">
+                <label for="sustain-control">Sustain (Seconds):</label>
+                <input type="range" id="sustain-control" min="0.2" max="4.0" step="0.1" value="1.5">
+                <span id="sustain-val">1.5s</span>
+            </div>
+        </div>
+
+        <div class="notation-player">
+            <textarea id="notation-input" placeholder="Enter notation (e.g., S R G M P D N S')"></textarea>
+            <div class="player-controls">
+                <label>BPM:</label>
+                <input type="number" id="bpm" value="120" min="40" max="240">
+                <button id="play-notation">Play Notation</button>
+            </div>
+        </div>
+
+        <div id="keyboard" class="harmonium-keys">
+            </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
